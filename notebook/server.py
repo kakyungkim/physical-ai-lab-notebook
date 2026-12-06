@@ -26,7 +26,7 @@ class Store:
 
     def entries(self, run):
         if not RUN.fullmatch(run):
-            raise ValueError("실험 번호를 확인하세요.")
+            raise ValueError("Check the run ID.")
         with closing(sqlite3.connect(self.path)) as db:
             db.row_factory = sqlite3.Row
             return [dict(row) for row in db.execute(
@@ -34,14 +34,14 @@ class Store:
 
     def save(self, data):
         if not isinstance(data, dict) or any(not isinstance(data.get(k), str) for k in FIELDS):
-            raise ValueError("기록 형식을 확인하세요.")
+            raise ValueError("Check the entry type and source.")
         record = {k: data[k].strip() for k in FIELDS}
         if (not RUN.fullmatch(record["run"]) or record["sample"] != "X"
                 or not 1 <= len(record["text"]) <= 2000
                 or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", record["event_id"])
                 or record["source"] not in ("manual", "caption_copy")
                 or record["kind"] not in ("observation", "handoff")):
-            raise ValueError("시료와 기록 내용을 확인하세요.")
+            raise ValueError("Check the sample and entry text.")
         timestamp = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         with closing(sqlite3.connect(self.path)) as db, db:
             db.row_factory = sqlite3.Row
@@ -49,7 +49,7 @@ class Store:
                        (*record.values(), timestamp))
             row = dict(db.execute("SELECT * FROM notes WHERE event_id=?", (record["event_id"],)).fetchone())
             if any(row[k] != record[k] for k in FIELDS):
-                raise ValueError("같은 사건 번호에 다른 내용이 있습니다.")
+                raise ValueError("This event ID is already associated with a different entry.")
         return row
 
 
@@ -70,29 +70,29 @@ class Handler(BaseHTTPRequestHandler):
         if url.path == "/":
             return self.send_body(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
         if url.path != "/api/notes":
-            return self.reply(404, {"error": "경로를 확인하세요."})
+            return self.reply(404, {"error": "Path not found."})
         try:
             run = parse_qs(url.query).get("run", ["R-17"])[0]
             self.reply(200, self.server.store.entries(run))
         except ValueError as error:
             self.reply(400, {"error": str(error)})
         except sqlite3.Error:
-            self.reply(503, {"error": "연구노트를 열 수 없습니다."})
+            self.reply(503, {"error": "Could not open the notebook."})
 
     def do_POST(self):
         if self.path != "/api/notes":
-            return self.reply(404, {"error": "경로를 확인하세요."})
+            return self.reply(404, {"error": "Path not found."})
         if self.headers.get_content_type() != "application/json":
-            return self.reply(415, {"error": "JSON 형식이 필요합니다."})
+            return self.reply(415, {"error": "Expected a JSON request."})
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if not 1 <= size <= 32768:
-                raise ValueError("입력 길이를 확인하세요.")
+                raise ValueError("Check the request length.")
             row = self.server.store.save(json.loads(self.rfile.read(size)))
         except ValueError as error:
             return self.reply(400, {"error": str(error)})
         except sqlite3.Error:
-            return self.reply(503, {"error": "저장하지 못했습니다. 다시 시도하세요."})
+            return self.reply(503, {"error": "Could not save the entry. Try again."})
         self.reply(200, row)
 
 

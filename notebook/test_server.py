@@ -12,7 +12,7 @@ class NotebookTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.path = Path(self.temp.name) / "notes.sqlite"
         self.store = Store(self.path)
-        self.note = dict(event_id="event-1", run="R-17", sample="X", text="잉크가 위로 번졌어요.",
+        self.note = dict(event_id="event-1", run="R-17", sample="X", text="The ink spread upward.",
                          source="manual", kind="observation")
 
     def test_save_replay_and_reopen(self):
@@ -25,7 +25,7 @@ class NotebookTest(unittest.TestCase):
     def test_event_conflict(self):
         self.store.save(self.note)
         with self.assertRaises(ValueError):
-            self.store.save(dict(self.note, text="다른 문장"))
+            self.store.save(dict(self.note, text="Another observation"))
         self.assertEqual(1, len(self.store.entries("R-17")))
 
     def test_storage_failure(self):

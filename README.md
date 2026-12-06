@@ -1,10 +1,20 @@
-# Lab Handoff · 안경으로 남기는 실험노트
+# Lab Handoff · A lab notebook for the next researcher
 
 **Where did I leave off?** A lab researcher puts down a wet sample. The next person needs to know what was observed, what remains uncertain, and what to do next. Built at **Agora × Rokid Physical AI Hackathon Korea 2026**, Seoul.
 
+## Why we built Lab Handoff
+
+When both hands are holding a sample, even a short note has to wait. By the time a colleague takes over, “I saw three dots” can turn into “we identified the pen.” Those statements mean different things at the bench. A new researcher needs to know what to check. An experienced colleague coming back from another run needs to know where to resume.
+
+We ran into this ourselves. An ink mark spread in an early trial, but the result varied when we repeated it. A glasses memo captured what we could actually see. In the notebook, the next researcher can read that observation alongside the answer supplied later and tell who knew what, when. Our next test is whether a colleague can pick up an interrupted run without calling the first researcher back.
+
 [![Seven scenes from the live Lab Handoff demo: sample X, the wearer, a saved memo, and the next action](docs/assets/showreel.gif)](https://kakyungkim.github.io/physical-ai-lab-notebook/)
 
-**[▶ Watch the one-minute showreel · 소리와 함께 재생](https://kakyungkim.github.io/physical-ai-lab-notebook/)** · [Download MP4](https://raw.githubusercontent.com/kakyungkim/physical-ai-lab-notebook/main/docs/assets/lab-handoff.mp4) · [Glasses agent source](glasses/)
+**[▶ Watch the one-minute showreel](https://kakyungkim.github.io/physical-ai-lab-notebook/)** · [Download MP4](https://raw.githubusercontent.com/kakyungkim/physical-ai-lab-notebook/main/docs/assets/lab-handoff.mp4) · [Glasses agent source](glasses/)
+
+<table>
+<tr><td align="center"><img src="docs/assets/Raccoon.png" width="95" alt="Raccoon preparing sample X"><br>Prepare the sample</td><td align="center"><img src="docs/assets/Otter.png" width="95" alt="Otter observing through smart glasses"><br>Record the observation</td><td align="center"><img src="docs/assets/Penguin.png" width="95" alt="Penguin reviewing the notebook"><br>Pick up the next task</td></tr>
+</table>
 
 ## What happened at the bench
 
@@ -12,10 +22,10 @@
 |---|---|---|
 | 0:00–0:16 | A paper towel marked A, B and unknown X | A colleague prepared the blind sample. The researcher needed to describe it while holding the wet towel. |
 | 0:16–0:32 | Glasses-context photo, Hi Rokid assistant reply and researcher footage | Three dots were visible. The ink pattern did not reliably identify the pen. |
-| 0:32–0:51 | 14:59 phone memo and local R-18 notebook | A human copied the observation; the reviewer could read it alongside the separately entered answer key, X = B. |
+| 0:32–0:51 | 14:59 phone memo and local R-18 notebook | The researcher copied the observation. A reviewer could read it alongside the separately entered answer key, X = B. |
 | 0:51–1:00 | 15:40 R-19 memo and actual follow-up | In the same conversation, Hi Rokid distinguished **done: label check** from **next: attach the result photo**. R-19 was not transcribed exactly. |
 
-현장에서 X를 맞히지 못한 결과도 그대로 남겼습니다. 노트북에서는 실험 당시 관찰과 나중에 확인한 정답을 따로 저장합니다. 중단 후 재개 시험에서는 같은 대화에서 완료한 일과 남은 일을 다시 물었습니다.
+In the first trial one ink mark spread upward. Later trials gave inconsistent results, so the researcher recorded sample X as inconclusive. A colleague supplied the answer key afterward.
 
 ## How the handoff works
 
