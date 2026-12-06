@@ -29,6 +29,12 @@ In a second test, we interrupted a task and asked the glasses assistant where to
 
 In the first trial one ink mark spread upward. Later trials gave inconsistent results, so the researcher recorded sample X as inconclusive. A colleague supplied the answer key afterward.
 
+## After filming: the request changed
+
+At 16:10 the researcher changed a kit request from a black marker to **only the red marker in the cup**. Hi Rokid showed the revised instruction in a memo card. Its judgments of later photos conflicted. At 16:21 the researcher requested a handoff note. The assistant replied with the revised request, the unresolved result and a concrete task for the next researcher: **check inside the cup**. The spoken run ID was transcribed incorrectly. The final screenshot shows the reply in chat. Persistence of that final note was not verified.
+
+[See the cropped 16:21 reply](docs/assets/r20-handoff.jpg)
+
 ## How the handoff works
 
 ```mermaid
