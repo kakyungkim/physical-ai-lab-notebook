@@ -2,15 +2,17 @@
 
 **Where did I leave off?** A lab researcher puts down a wet sample. The next person needs to know what was observed, what remains uncertain, and what to do next. Built at **Agora × Rokid Physical AI Hackathon Korea 2026**, Seoul.
 
-## Why we built Lab Handoff
-
-When both hands are holding a sample, even a short note has to wait. By the time a colleague takes over, “I saw three dots” can turn into “we identified the pen.” Those statements mean different things at the bench. A new researcher needs to know what to check. An experienced colleague coming back from another run needs to know where to resume.
-
-We ran into this ourselves. An ink mark spread in an early trial, but the result varied when we repeated it. A glasses memo captured what we could actually see. In the notebook, the next researcher can read that observation alongside the answer supplied later and tell who knew what, when. Our next test is whether a colleague can pick up an interrupted run without calling the first researcher back.
-
 [![Seven scenes from the live Lab Handoff demo: sample X, the wearer, a saved memo, and the next action](docs/assets/showreel.gif)](https://kakyungkim.github.io/physical-ai-lab-notebook/)
 
 **[▶ Watch the one-minute showreel](https://kakyungkim.github.io/physical-ai-lab-notebook/)** · [Download MP4](https://raw.githubusercontent.com/kakyungkim/physical-ai-lab-notebook/main/docs/assets/lab-handoff.mp4) · [Glasses agent source](glasses/)
+
+## Why we built Lab Handoff
+
+A colleague walks up to a wet sample. Can they finish the run without calling the researcher who started it? A label identifies the sample. It rarely says what anyone actually saw or which step is still open.
+
+We ran into that gap on site. One ink mark spread in an early trial. When we repeated it, the pattern varied. The researcher recorded three visible dots and an inconclusive result. Later, a colleague supplied the answer key. The notebook keeps those two entries separate so someone picking up the run can see when the answer became known.
+
+In a second test, we interrupted a task and asked the glasses assistant where to resume. Its same-conversation reply recovered both pieces of the handoff: **label checked; attach the result photo next**. The run ID was transcribed imprecisely. [Jump to the recorded reply at 0:51](https://kakyungkim.github.io/physical-ai-lab-notebook/assets/lab-handoff.mp4#t=51).
 
 <table>
 <tr><td align="center"><img src="docs/assets/Raccoon.png" width="95" alt="Raccoon preparing sample X"><br>Prepare the sample</td><td align="center"><img src="docs/assets/Otter.png" width="95" alt="Otter observing through smart glasses"><br>Record the observation</td><td align="center"><img src="docs/assets/Penguin.png" width="95" alt="Penguin reviewing the notebook"><br>Pick up the next task</td></tr>
