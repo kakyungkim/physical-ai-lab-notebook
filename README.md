@@ -4,7 +4,7 @@
 
 [![Seven scenes from the live Lab Handoff demo: sample X, the wearer, a saved memo, and the next action](docs/assets/showreel.gif)](https://kakyungkim.github.io/physical-ai-lab-notebook/)
 
-**[▶ Watch the one-minute showreel](https://kakyungkim.github.io/physical-ai-lab-notebook/)** · [Download MP4](https://raw.githubusercontent.com/kakyungkim/physical-ai-lab-notebook/main/docs/assets/lab-handoff.mp4) · [Glasses agent source](glasses/)
+**[▶ Watch the one-minute showreel](https://kakyungkim.github.io/physical-ai-lab-notebook/)** · [Open the field notebook](https://kakyungkim.github.io/physical-ai-lab-notebook/notebook/) · [Download MP4](https://raw.githubusercontent.com/kakyungkim/physical-ai-lab-notebook/main/docs/assets/lab-handoff.mp4) · [Glasses agent source](glasses/)
 
 ## Why we built Lab Handoff
 
