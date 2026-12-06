@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실험 연구노트</title>
+<style>
+:root{color-scheme:light;--ink:#18382e;--green:#14614b;--muted:#58685f;--line:#c8d1c8}
+*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:var(--ink);font:16px/1.6 "Pretendard","Apple SD Gothic Neo",sans-serif}main,header>div{width:min(1040px,92%);margin:auto}header{background:#173e32;color:#fff}header>div,.bar,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}header>div{padding:15px 0}header strong{font-size:20px}a{color:inherit}h1{font-size:clamp(28px,5vw,48px);margin:0;letter-spacing:-.045em}h2{font-size:20px;margin:0 0 12px}.bar{margin:38px 0 24px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:24px}section{padding:24px;background:#fffef9;border:1px solid var(--line);border-radius:8px}label{display:block;font-weight:650;margin:13px 0 4px}select,textarea,button{font:inherit;color:inherit}select,textarea{padding:9px;border:1px solid #8d9e91;border-radius:5px;background:#fff}textarea{display:block;width:100%;min-height:110px}button{border:1px solid var(--green);border-radius:5px;background:var(--green);color:white;padding:8px 14px;cursor:pointer}button:disabled{opacity:.55}.quiet{color:var(--muted);font-size:14px}.actions{margin-top:16px;flex-wrap:wrap}#history{padding:0;list-style:none}li{padding:14px 0;border-top:1px solid var(--line)}li p{margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:19px}#sync{color:var(--muted);font-size:14px}.reader .grid{grid-template-columns:auto}.reader #editor{display:none}#print{background:transparent;color:var(--ink)}@media(max-width:720px){.grid{grid-template-columns:1fr}.bar{margin:22px 0 16px}section{padding:16px}}@media print{header,.bar select,#editor,#print,#sync,a{display:none}.grid{display:block}section{border:0}body{background:white}li{break-inside:avoid}}
+</style>
+<header><div><strong>실험 연구노트</strong><a id="view" href="#">동료용 화면 열기 ↗</a></div></header>
+<main><div class="bar"><h1><span id="runName"></span> · 시료 X</h1>
+<label>실험 회차 <select id="run"><option>R-17</option><option>R-18</option></select></label></div>
+<div class="grid"><section id="editor"><h2>기록 남기기</h2>
+<form id="form"><label for="kind">기록 종류</label><select id="kind"><option value="observation">실험자 관찰</option><option value="handoff">동료 판단 · 정답 확인</option></select>
+<label for="source">입력 경로</label><select id="source"><option value="manual">직접 입력</option><option value="caption_copy">자막을 보고 옮김</option></select>
+<label for="note">내용</label><textarea id="note" required maxlength="2000" placeholder="시료 X에서 실제로 본 모습을 적으세요."></textarea>
+<div class="actions"><button id="save">기록 저장</button><span id="feedback" role="status"></span></div>
+</form><p class="quiet">안경에서 들은 말이나 자막은 이 칸에 직접 옮겨 주세요.</p></section>
+<section><div class="actions" style="margin-top:0"><h2>관찰과 인계 기록</h2><button id="print" type="button">인쇄 / PDF</button></div>
+<div id="sync" role="status">불러오는 중…</div><ol id="history"></ol></section></div></main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const run = params.get('run') === 'R-18' ? 'R-18' : 'R-17';
+const reader = params.get('view') === 'read';
+document.body.classList.toggle('reader', reader);
+el('run').value = run;
+el('runName').textContent = run;
+el('view').href = '?run=' + run + (reader ? '' : '&view=read');
+if (reader) el('view').textContent = '입력 화면으로';
+else {el('view').target = '_blank'; el('view').rel = 'noopener';}
+el('run').onchange = () => {
+  if (el('note').value.trim() && !confirm('저장하지 않은 내용이 있습니다. 회차를 바꿀까요?')) {el('run').value=run;return;}
+  params.set('run',el('run').value);location.search=params;
+};
+el('print').onclick = () => window.print();
+let refreshId = 0;
+async function refresh() {
+  const id = ++refreshId;
+  try {
+    const res = await fetch('/api/notes?run=' + run);
+    if (!res.ok) throw Error();
+    const rows = await res.json();
+    if (id !== refreshId) return;
+    const items = rows.map(row => {
+      const li = document.createElement('li'), meta = document.createElement('div'), words = document.createElement('p');
+      meta.className = 'quiet';
+      const time = new Date(row.created_at).toLocaleTimeString('ko-KR',{hour12:false});
+      meta.textContent = [row.kind === 'handoff' ? '인계' : '관찰',time,row.source === 'caption_copy' ? '자막을 보고 옮김' : '직접 입력'].join(' · ');
+      words.textContent = row.text; li.append(meta,words); return li;
+    });
+    el('history').replaceChildren(...items);
+    el('sync').textContent = rows.length ? '저장된 기록 ' + rows.length + '건 · 최근 기록부터 표시' : '아직 저장한 기록이 없습니다.';
+  } catch {
+    if (id === refreshId) el('sync').textContent = '연결을 확인하세요. 최신 기록을 불러오지 못했습니다.';
+  }
+}
+let pending;
+el('form').onsubmit = async e => {
+  e.preventDefault();
+  const text = el('note').value.trim();
+  if (!text) {el('feedback').textContent='관찰 내용을 입력하세요.';return;}
+  const fields = {run,sample:'X',kind:el('kind').value,source:el('source').value,text};
+  const signature = JSON.stringify(fields);
+  if (!pending || pending.signature !== signature) pending = {signature,event_id:crypto.randomUUID()};
+  const controls = ['save','note','source','kind','run'];
+  controls.forEach(id => el(id).disabled = true);
+  el('feedback').textContent='저장 중…';
+  try {
+    const res = await fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,event_id:pending.event_id})});
+    if (!res.ok) throw Error();
+    const saved = await res.json();
+    if (saved.event_id !== pending.event_id) throw Error();
+    el('note').value='';pending=null;el('feedback').textContent='저장했습니다.';await refresh();
+  } catch {el('feedback').textContent='저장을 확인하지 못했습니다. 다시 눌러 주세요.';}
+  finally {controls.forEach(id => el(id).disabled = false);}
+};
+refresh();
+setInterval(refresh,2000);
+</script></html>

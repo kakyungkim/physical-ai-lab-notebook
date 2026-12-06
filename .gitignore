@@ -1,0 +1,6 @@
+.notebook-data/
+__pycache__/
+.env*
+.DS_Store
+*.mov
+*.mp4
