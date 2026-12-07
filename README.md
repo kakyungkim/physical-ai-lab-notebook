@@ -6,6 +6,8 @@
 
 **[▶ Watch the one-minute showreel](https://kakyungkim.github.io/physical-ai-lab-notebook/)** · [Open the field notebook](https://kakyungkim.github.io/physical-ai-lab-notebook/notebook/) · [Download MP4](https://raw.githubusercontent.com/kakyungkim/physical-ai-lab-notebook/main/docs/assets/lab-handoff.mp4) · [Glasses agent source](glasses/)
 
+**[Korean study presentation and field video](https://kakyungkim.github.io/physical-ai-lab-notebook/study/)** · [Read the original Korean notebook entries](https://kakyungkim.github.io/physical-ai-lab-notebook/study/notebook.html). The study edition pairs the device evidence with each handoff record and labels the marker-return exercise as a retrospective supplement.
+
 ## Why we built Lab Handoff
 
 A colleague walks up to a wet sample. Can they finish the run without calling the researcher who started it? A label identifies the sample. It rarely says what anyone actually saw or which step is still open.
