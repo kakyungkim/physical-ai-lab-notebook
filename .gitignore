@@ -5,3 +5,4 @@ __pycache__/
 *.mov
 *.mp4
 !docs/study/field-demo.mp4
+!docs/assets/lab-handoff-60s.mp4

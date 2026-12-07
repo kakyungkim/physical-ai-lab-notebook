@@ -1,14 +1,31 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실험실 교대 기록 | Lab Handoff</title><link rel="stylesheet" href="study.css"></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>실험실 교대 기록 | Lab Handoff</title><link rel="stylesheet" href="study.css"><script src="slides.js" defer></script></head>
 <body><main>
 <header><strong>LAB HANDOFF</strong><a href="https://github.com/kakyungkim/physical-ai-lab-notebook">GitHub</a></header>
 <h1>실험실 교대 기록</h1>
 <p>실험을 넘겨받을 때 궁금한 건 앞사람이 무엇을 봤고, 어디서 멈췄고, 내가 무엇을 확인해야 하느냐는 점입니다. 컵과 펜으로 그 세 가지를 시험했습니다. 안경 앱에 남긴 말을 사람이 전자연구노트로 옮긴 과정까지 담았습니다.</p>
 <p class="meta">김가경 · 2026 피지컬 AI 해커톤 코리아 · 한국어 스터디 발표 7분 25초</p>
-<nav aria-label="발표 자료"><a href="slides.pdf">발표 슬라이드 PDF 열기</a><a href="slides.pptx" download>영상 포함 PPT 받기</a><a href="notebook.html">전자연구노트 열기</a></nav>
-<h2 id="video">현장 영상</h2>
-<video controls playsinline preload="metadata" poster="poster.jpg" aria-label="안경과 마커, 전자연구노트 현장 영상"><source src="field-demo.mp4" type="video/mp4"></video>
-<p class="meta">한국어 음성 · 1.1배속 편집 · 1분 56초 · <a href="field-demo.mp4" download>영상 받기</a></p>
+<section id="slides" class="slide-viewer" tabindex="0" aria-label="실험실 교대 기록 슬라이드">
+<div class="slide-stage"><div class="slide-frame"><img src="slides/01.webp" width="1680" height="945" alt="실험실 교대 기록. 너구리는 시료를 준비하고, 수달은 안경으로 관찰하고, 펭귄은 기록을 보고 교대를 받습니다." decoding="async"></div>
+<div class="slide-frame" hidden><img src="slides/02.webp" width="1680" height="945" alt="현장에서 쓴 Rokid 안경. 안경을 쓰고 관찰을 말하면 휴대폰의 Hi Rokid 앱에서 답변과 메모를 확인합니다." decoding="async"></div>
+<div class="slide-frame" hidden><img src="slides/03.webp" width="1680" height="945" alt="두 펜의 사전 시험. 30초 간격으로 찍은 사진에서 왼쪽 점만 위로 번졌습니다." decoding="async"></div>
+<div class="slide-frame" hidden><video controls playsinline preload="none" poster="poster.jpg" aria-label="한국어 현장 실험 영상"><source src="field-demo.mp4" type="video/mp4"></video></div>
+<div class="slide-frame" hidden><img src="slides/05.webp" width="1680" height="945" alt="R-18. 앱 메모에는 검은 점 세 개와 불분명한 번짐이 남았습니다. 사람이 기록을 전자연구노트에 옮겼고 사후 정답은 따로 적었습니다." decoding="async"><a class="slide-link" href="notebook.html#r18" aria-label="이 장의 전자연구노트 열기" style="left:42.72%;top:85.09%;width:33.85%;height:5.62%"></a></div>
+<div class="slide-frame" hidden><img src="slides/06.webp" width="1680" height="945" alt="마커 반납 시험. 검은 마커만 든 컵에 빨간 마커를 더했습니다. 앱은 두 개가 있다면 반납해도 된다고 답했습니다." decoding="async"><a class="slide-link" href="notebook.html#kit" aria-label="이 장의 전자연구노트 열기" style="left:57.04%;top:90.56%;width:20.63%;height:5.62%"></a></div>
+<div class="slide-frame" hidden><img src="slides/07.webp" width="1680" height="945" alt="R-19. 완료한 일은 라벨 확인, 다음 할 일은 결과 사진 첨부였습니다." decoding="async"><a class="slide-link" href="notebook.html#r19" aria-label="이 장의 전자연구노트 열기" style="left:6.19%;top:88.71%;width:30.02%;height:5.60%"></a></div>
+<div class="slide-frame" hidden><img src="slides/08.webp" width="1680" height="945" alt="R-20. 빨간 마커만 컵 안에 두기로 요청이 바뀌었습니다. 사진 판정이 엇갈려 다음 담당자가 직접 확인하도록 남겼습니다." decoding="async"><a class="slide-link" href="notebook.html#r20" aria-label="이 장의 전자연구노트 열기" style="left:5.82%;top:86.45%;width:15.12%;height:5.60%"></a></div>
+<div class="slide-frame" hidden><img src="slides/09.webp" width="1680" height="945" alt="기록 경로. 안경과 휴대폰의 Hi Rokid 메모를 사람이 직접 Python과 SQLite 전자연구노트에 옮겼습니다." decoding="async"><a class="slide-link" href="notebook.html" aria-label="이 장의 전자연구노트 열기" style="left:6.04%;top:89.24%;width:21.68%;height:5.60%"></a></div>
+<div class="slide-frame" hidden><img src="slides/10.webp" width="1680" height="945" alt="토론. 완료 여부가 확실하지 않은 이 기록을 받으면 무엇부터 확인하시겠어요?" decoding="async"><a class="slide-link" href="notebook.html#r20" aria-label="이 장의 전자연구노트 열기" style="left:5.05%;top:83.15%;width:24.74%;height:6.13%"></a></div></div>
+<div class="slide-tools" hidden>
+<button type="button" id="prev" aria-label="이전 슬라이드">← 이전</button>
+<span id="position" aria-live="polite">1 / 10</span>
+<button type="button" id="next" aria-label="다음 슬라이드">다음 →</button>
+<button type="button" id="expand" hidden>전체 화면</button>
+</div>
+</section>
+<nav aria-label="발표 자료"><a id="watch" href="#video">현장 영상 보기</a><a href="notebook.html">전자연구노트 열기</a><a href="slides.pdf">PDF 열기</a></nav>
+<p class="meta">한국어 음성 · 1분 56초 · <a href="field-demo.mp4" download>영상 받기</a></p>
+<noscript><p><a href="slides.pdf">PDF로 전체 슬라이드 보기</a> · <a href="field-demo.mp4">영상 재생</a></p></noscript>
 <h2>영상에서 본 기록 다시 열기</h2>
 <ul class="jump">
 <li><a href="field-demo.mp4#t=11">0:11 사전 시험</a> · 30초 간격으로 찍은 두 사진에서 어느 점이 번졌는지 볼 수 있습니다.</li>
