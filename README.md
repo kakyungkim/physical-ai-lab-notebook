@@ -14,7 +14,7 @@ A colleague walks up to a wet sample. Can they finish the run without calling th
 
 We ran into that gap on site. One ink mark spread in an early trial. When we repeated it, the pattern varied. The researcher recorded three visible dots and an inconclusive result. Later, a colleague supplied the answer key. The notebook keeps those two entries separate so someone picking up the run can see when the answer became known.
 
-In a second test, we interrupted a task and asked the glasses assistant where to resume. Its same-conversation reply recovered both pieces of the handoff: **label checked; attach the result photo next**. The run ID was transcribed imprecisely. [Jump to the task recap at 0:36](https://kakyungkim.github.io/physical-ai-lab-notebook/assets/lab-handoff-60s.mp4#t=36).
+In a second test, we interrupted a task and asked the glasses assistant where to resume. Its same-conversation reply recovered both pieces of the handoff: **label checked; attach the result photo next**. The app misheard the run ID, R-19. [Watch the R-19 task recap at 0:36](https://kakyungkim.github.io/physical-ai-lab-notebook/assets/lab-handoff-60s.mp4#t=36).
 
 <table>
 <tr><td align="center"><img src="docs/assets/Raccoon.png" width="95" alt="Raccoon preparing sample X"><br>Prepare the sample</td><td align="center"><img src="docs/assets/Otter.png" width="95" alt="Otter observing through smart glasses"><br>Record the observation</td><td align="center"><img src="docs/assets/Penguin.png" width="95" alt="Penguin reviewing the notebook"><br>Pick up the next task</td></tr>
@@ -36,7 +36,7 @@ In the first trial one ink mark spread upward. Later trials gave inconsistent re
 
 At 16:10 the researcher changed a kit request from a black marker to **only the red marker in the cup**. Hi Rokid showed the revised instruction in a memo card. Its judgments of later photos conflicted. At 16:21 the researcher requested a handoff note. The assistant replied with the revised request, the unresolved result and a concrete task for the next researcher: **check inside the cup**. The spoken run ID was transcribed incorrectly. The final screenshot shows the reply in chat. Persistence of that final note was not verified.
 
-[See the cropped 16:21 reply](docs/assets/r20-handoff.jpg)
+[View the 4:21 p.m. KST handoff reply (screenshot)](docs/assets/r20-handoff.jpg) · [Watch the R-20 handoff at 0:47](https://kakyungkim.github.io/physical-ai-lab-notebook/assets/lab-handoff-60s.mp4#t=47)
 
 ## How the handoff works
 
